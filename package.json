@@ -1,0 +1,23 @@
+{
+  "name": "ai_project",
+  "version": "1.0.0",
+  "description": "Momo.AI",
+  "main": "Layout.js",
+  "scripts": {
+    "vercel-build": "echo 'No build needed'",
+    "start": "node Layout.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/newdavemo/Momo.AI.git"
+  },
+  "keywords": ["AI", "Base44", "Momo.AI"],
+  "author": "David Moyer",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/newdavemo/Momo.AI/issues"
+  },
+  "homepage": "https://github.com/newdavemo/Momo.AI#readme"
+}

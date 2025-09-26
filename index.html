@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Momo AI</title>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Main entry point -->
+  <script type="module" src="./Layout.js"></script>
+
+  <!-- Example: dynamically import other modules if needed -->
+  <script type="module">
+    import './Components/chat/ContextPanel.js';
+    import './Components/chat/ConversationSidebar.js';
+    import './Components/chat/MessageBubble.js';
+    
+    import './Components/creative/AnimationPreview.js';
+    import './Components/creative/AnimationTemplates.js';
+    import './Components/creative/GenreTemplates.js';
+    import './Components/creative/MusicPreview.js';
+
+    import './Components/dashboard/ProjectGrid.js';
+    import './Components/dashboard/QuickActions.js';
+    import './Components/dashboard/RecentActiviy.js';
+    import './Components/dashboard/StatsOverview.js';
+
+    import './Components/generator/CodePreview.js';
+    import './Components/generator/ProjectTemplate.js';
+
+    import './Components/mission/AgentTeam.js';
+    import './Components/mission/LiveLog.js';
+    import './Components/mission/MissionBriefing.js';
+    import './Components/mission/TaskQueue.js';
+
+    import './Pages/AIAssistant.js';
+    import './Pages/AnimationStudio.js';
+    import './Pages/CodeGenerator.js';
+    import './Pages/Comparison.js';
+    import './Pages/Dashboard.js';
+    import './Pages/FileAnalyzer.js';
+    import './Pages/GameStudio.js';
+    import './Pages/ImageStudio.js';
+    import './Pages/MissionControl.js';
+    import './Pages/MusicStudio.js';
+    import './Pages/PrivacyPolicy.js';
+    import './Pages/TermsOfService.js';
+    import './Pages/VideoStudio.js';
+  </script>
+</body>
+</html>
