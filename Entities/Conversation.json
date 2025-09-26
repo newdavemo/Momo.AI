@@ -1,0 +1,92 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Conversation title"
+    },
+    "agent_name": {
+      "type": "string",
+      "default": "dev_assistant"
+    },
+    "context_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for context tracking (file names, project names, topics)"
+    },
+    "last_topic": {
+      "type": "string",
+      "description": "Last discussed topic for easy resumption"
+    },
+    "referenced_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files discussed in this conversation"
+    },
+    "referenced_projects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Projects discussed in this conversation"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "medium"
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "CreativeProject",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Project title"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "music",
+        "animation",
+        "image",
+        "video"
+      ],
+      "description": "Type of creative project"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_progress",
+        "completed",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "ai_prompt": {
+      "type": "string",
+      "description": "Original AI prompt used"
+    },
+    "generated_content": {
+      "type": "string",
+      "description": "AI generated content/code"
+    },
+    "media_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs to generated media files"
+    },
+    "settings": {
+      "type": "object",
+      "description": "Project-specific settings and parameters"
+    },
+    "duration": {
+      "type": "number",
+      "description": "Duration in seconds (for music/video)"
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "description": "Dimensions for image/video projects"
+    },
+    "genre": {
+      "type": "string",
+      "description": "Genre/style of the creative work"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Project tags"
+    }
+  },
+  "required": [
+    "title",
+    "type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
